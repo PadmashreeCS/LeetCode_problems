@@ -1,0 +1,30 @@
+char* longestCommonPrefix(char** strs, int strsSize)
+{
+    if (strsSize == 0) return "";
+
+    int maxLen = strlen(strs[0]);
+    char *result = malloc(maxLen + 1);
+
+    int k = 0;
+    int i = 0;
+
+    while (strs[0][i] != '\0')
+    {
+        char c = strs[0][i];
+
+        for (int j = 1; j < strsSize; j++)
+        {
+            if (strs[j][i] != c)
+            {
+                result[k] = '\0';
+                return result;
+            }
+        }
+
+        result[k++] = c;
+        i++;
+    }
+
+    result[k] = '\0';
+    return result;
+}
